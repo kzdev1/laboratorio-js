@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        :root{
+            --bg: white;
+            --borda: black;
+            --texto: black;
+
+        }
+
+        body.dark-mode{
+            --bg: rgb(0, 0, 32);
+            --borda: white;
+            --texto: rgb(255, 255, 255);
+        }
+
+        body{
+            background-color: var(--bg);
+            color: var(--texto);
+        }
+
+        button{
+            border: 1px solid var(--borda);
+            background: transparent;
+            color: var(--texto);
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+    <button id="modoescuro">Modo escuro</button>
+</body>
+    <script>
+        const btnescuro = document.querySelector("#modoescuro")
+
+        btnescuro.addEventListener("click", () => {
+        const escuro = document.body.classList.toggle("dark-mode");
+        btnescuro.textContent = escuro ? "Modo claro" : "Modo escuro";
+        })
+    </script>
+</html>

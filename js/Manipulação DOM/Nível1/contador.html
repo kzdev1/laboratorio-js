@@ -1,0 +1,38 @@
+<!--Contador mais simples possível, apenas para treinar lógica condiçao e DOM.-->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <span id="visor">0</span>
+    <button id="somar">+</button>
+    <button id="sub">-</button>
+</body>
+    <script>
+        const somar = document.querySelector("#somar")
+        const sub = document.querySelector("#sub")
+        const visor = document.querySelector("#visor")
+        const max = 10
+        const min = 0
+        let contador = Number(visor.textContent) || min
+
+        somar.addEventListener("click", () =>{
+            if (contador < max){
+            contador += 1;
+            visor.textContent = contador
+        }
+        })
+        sub.addEventListener("click", () =>{
+            if (contador > min){
+            contador -= 1;
+            visor.textContent = contador
+        }
+        })
+    </script>
+</html>
