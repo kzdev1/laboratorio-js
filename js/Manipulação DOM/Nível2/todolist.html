@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .concluida {
+        text-decoration: line-through;
+        color: gray;
+    }
+
+</style>
+<body>
+        <h1>To-do-list</h1>
+        <div class="caixa">
+            <input type="text" placeholder="Adicione uma tarefa..." id="input">
+            <button id="botao">Adicionar</button>
+        </div>
+        <ul id="lista"></ul>
+</body>
+<script>
+    const input = document.getElementById("input")
+    const lista = document.getElementById("lista")
+    const botao = document.getElementById("botao")
+
+    botao.addEventListener("click", () =>{
+        const texto = input.value.trim()
+        if (texto === ""){
+            window.alert("Caixa vazia")
+            return;
+        }
+
+        const novoitem = document.createElement("li");
+
+        const btnconcluir = document.createElement("button");
+        btnconcluir.textContent = "Concluir"
+        btnconcluir.addEventListener("click", () => {
+            novoitem.classList.toggle("concluida")
+        })
+
+        const btndeletar = document.createElement("button");
+        btndeletar.textContent = "Deletar"
+        btndeletar.addEventListener("click", () =>{
+            novoitem.remove();
+        })
+
+        novoitem.textContent = texto;
+
+
+
+        lista.appendChild(novoitem)
+        novoitem.appendChild(btnconcluir)
+        novoitem.appendChild(btndeletar)
+
+        input.value = ""
+        input.focus()
+    })
+</script>
+</html>
